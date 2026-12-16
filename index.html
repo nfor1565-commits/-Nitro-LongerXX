@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nitro LongerXX</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: white;
+  background: linear-gradient(160deg,#10152b,#080808);
+  min-height: 100vh;
+  padding: 25px;
+}
+h1 { color: #36d9ff; font-size: 30px; }
+.clock { font-size: 65px; font-weight: bold; margin-top: 65px; }
+.date { color: #aaa; }
+.search {
+  margin: 35px 0;
+  padding: 16px;
+  border-radius: 30px;
+  background: #252a3b;
+  color: #aaa;
+}
+.apps {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 25px;
+  text-align: center;
+}
+.app {
+  padding: 15px 5px;
+  background: #20283a;
+  border-radius: 18px;
+}
+.icon { font-size: 35px; }
+button {
+  background: #16bfea;
+  color: black;
+  border: 0;
+  padding: 13px 22px;
+  border-radius: 20px;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+<h1>NITRO LONGERXX ⚡</h1>
+<div class="clock" id="clock">00:00</div>
+<div class="date" id="date"></div>
+<div class="search">🔍 Search apps...</div>
+<h3>MY APPLICATIONS</h3>
+<div class="apps">
+  <div class="app"><div class="icon">🎮</div>Games</div>
+  <div class="app"><div class="icon">📷</div>Camera</div>
+  <div class="app"><div class="icon">🌐</div>Browser</div>
+  <div class="app"><div class="icon">🎵</div>Music</div>
+  <div class="app"><div class="icon">⚙️</div>Settings</div>
+  <div class="app"><div class="icon">📁</div>Files</div>
+</div>
+<br><br>
+<button onclick="changeTheme()">CHANGE THEME</button>
+<script>
+function updateClock() {
+ const now = new Date();
+ document.getElementById("clock").textContent =
+ now.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
+ document.getElementById("date").textContent =
+ now.toDateString();
+}
+updateClock();
+setInterval(updateClock,1000);
+
+function changeTheme() {
+ document.body.style.background =
+ document.body.style.background.includes("purple")
+ ? "linear-gradient(160deg,#10152b,#080808)"
+ : "linear-gradient(160deg,#5415a0,#080808)";
+}
+</script>
+</body>
+</html>
